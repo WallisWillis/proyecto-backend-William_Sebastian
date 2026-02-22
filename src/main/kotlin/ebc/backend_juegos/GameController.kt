@@ -13,12 +13,17 @@ class GameController {
         return List(6) { Random.nextInt(1, 51) }
     }
 
+    var numeroSecretoAdivina = (1..20).random()
     @GetMapping("/adivina")
     fun adivinaNumero(@RequestParam numero: Int): String {
-        val secreto = 7
         return when {
-            numero == secreto -> "¡Ganaste! El número era $secreto."
-            numero < secreto -> "Fallaste. Tu número es muy bajo."
+            numero == numeroSecretoAdivina -> {
+                val ganador = numeroSecretoAdivina
+
+                numeroSecretoAdivina = (1..20).random()
+                "¡Ganaste! El número era $ganador.\n ¡El numero a cambiado!"
+            }
+            numero < numeroSecretoAdivina -> "Fallaste. Tu número es muy bajo."
             else -> "Fallaste. Tu número es muy alto."
         }
     }
